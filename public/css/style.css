@@ -1139,3 +1139,7 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
 
 /* 第二輪：盤面上方固定留一條空白，最上排的得分字也放得進去、不蓋在臉上 */
 .board-wrap{padding-top:clamp(26px,4.4vmin,44px)}
+
+/* 大廳聊天鈕改放獨立底列：大廳捲動區讓出底部，浮鈕不再壓到加入／建立鍵；矮螢幕（橫向）改讓出左側 */
+#s-lobby{bottom:calc(var(--lc-bubble,56px) + 24px)}
+@media (max-height:500px){#s-lobby{bottom:0;left:calc(var(--lc-bubble,56px) + 24px)}}
