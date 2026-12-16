@@ -1322,6 +1322,7 @@
     /* 首頁 */
     $('b-solo').addEventListener('click', function () {
       $('solo-nick').value = Store.nick();
+      setNickEdit(false);
       paintSoloOptions();
       show('s-solo');
     });
@@ -1333,8 +1334,13 @@
     $('b-help').addEventListener('click', function () { show('s-help'); });
     $('b-stats').addEventListener('click', function () { paintStats(); show('s-stats'); });
 
-    /* 單機設定 */
-    $('solo-nick').addEventListener('change', function () { Store.nick(this.value.trim()); });
+    /* 單機設定：名字收合成一行「名字＋更改」，要改才展開輸入欄 */
+    $('solo-nick').addEventListener('change', function () { Store.nick(this.value.trim()); paintNickShow(); });
+    $('solo-nick').addEventListener('input', paintNickShow);
+    $('b-nick-edit').addEventListener('click', function () {
+      setNickEdit(this.getAttribute('aria-expanded') !== 'true');
+      Sound.play('tick');
+    });
     $('b-solo-start').addEventListener('click', function () {
       S.name = ($('solo-nick').value || '').trim() || (globalThis.I18N ? globalThis.I18N.t("text.023") : "我");
       Store.nick(S.name);
@@ -1437,6 +1443,20 @@
 
     /* 轉向／改變視窗大小時只重繪裝飾；盤面列欄固定，尺寸交給 CSS 適配。 */
     w.addEventListener('resize', function () { SvgUI.repaintAll(); });
+  }
+
+  function paintNickShow() {
+    var v = ($('solo-nick').value || '').trim();
+    $('solo-nick-show').textContent = v || (globalThis.I18N ? globalThis.I18N.t("text.023") : "我");
+  }
+  function setNickEdit(open) {
+    var b = $('b-nick-edit'), key = open ? 'solo.nameDone' : 'solo.nameEdit';
+    b.setAttribute('aria-expanded', String(open));
+    $('nick-box').hidden = !open;
+    var lab = b.querySelector('[data-i18n]');
+    if (lab) { lab.setAttribute('data-i18n', key); lab.textContent = globalThis.I18N ? globalThis.I18N.t(key) : (open ? '完成' : '更改'); }
+    paintNickShow();
+    if (open) { try { $('solo-nick').focus(); } catch (e) {} }
   }
 
   function paintSoloOptions() {
@@ -1570,7 +1590,7 @@
       S.sigs = {};
       if (S.connection) connStatus(S.connection);
       if (S.roomList) paintRoomList(S.roomList);
-      buildDex(); paintSoloOptions(); paintStats(); syncSettingsUi();
+      buildDex(); paintSoloOptions(); paintNickShow(); paintStats(); syncSettingsUi();
       if (S.view) paintChat(S.view.chat);
       paintWaitOverlay();
       paintHud(); paintSummary(); paintSideActions(); paintWaitOverlay();
@@ -1607,6 +1627,7 @@
     /* 記住上次的暱稱 */
     var nick = Store.nick();
     $('solo-nick').value = nick;
+    paintNickShow();
     $('lobby-nick').value = nick;
     S.name = nick || (globalThis.I18N ? globalThis.I18N.t("text.003") : "玩家");
 

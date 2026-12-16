@@ -267,7 +267,8 @@
     var cx = r.left - f.left + r.width / 2;
     cx = Math.max(half, Math.min(f.width - half, cx));
     n.style.left = cx + 'px';
-    n.style.top = (r.top - f.top + r.height * 0.3) + 'px';
+    /* 字放在洞口上緣（往上飄），不蓋在地鼠臉上：同一洞連續擊中時，下一隻角色才看得清楚 */
+    n.style.top = Math.max(n.offsetHeight, r.top - f.top - 10) + 'px';
     setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 950);
   }
 

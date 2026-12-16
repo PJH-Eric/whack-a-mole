@@ -1088,3 +1088,30 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
   }
   .home-support [aria-hidden="true"]:not(svg) { font-size: 1rem; }
 }
+
+/* ---------- 單機設定：名字收合、非目前難度只留一行、開始鍵固定在底列 ---------- */
+.namerow{
+  display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 6px 4px 14px;
+  border:3px solid var(--ink);border-radius:16px;background:var(--paper);
+}
+.nameshow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.05rem}
+.namerow .btn3d{flex:none}
+#nick-box{margin-top:8px}
+.solo-foot{
+  position:sticky;bottom:0;z-index:5;margin:14px -18px -32px;padding:12px 18px 14px;
+  background:linear-gradient(rgba(255,247,233,0),rgba(255,247,233,.96) 16px);
+}
+.solo-foot .btn3d.big{width:100%;max-width:460px;min-height:56px;padding-top:10px;padding-bottom:calc(10px + var(--d))}
+@media (max-width:400px){ .solo-foot{margin-left:-12px;margin-right:-12px;margin-bottom:-28px} }
+@media (max-width:760px),(max-height:560px){
+  #opt-ai{grid-template-columns:1fr;gap:8px}
+  #opt-ai .pickcard{min-height:52px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px}
+  #opt-ai .pickcard[aria-checked="false"] span{display:none}
+  #opt-ai .pickcard span{flex:1 1 100%}
+}
+@media (orientation:landscape) and (max-height:450px){
+  .solo-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  .solo-cols .lbl:first-child{margin-top:4px}
+  .solo-foot{margin-top:8px}
+  .solo-foot .btn3d.big{max-width:380px}
+}

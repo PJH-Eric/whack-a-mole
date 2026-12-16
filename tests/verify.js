@@ -795,6 +795,18 @@ group('server URL 解析（GitHub Pages 用得到）');
   ok(R('', '', 'https:', 'https://a.b').url.indexOf('localhost') < 0, '正式環境不會偷偷回退到 localhost');
 }
 
+/* ============================================================ 單機設定頁版面 */
+{
+  const fs = require('fs');
+  const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../public/css/style.css'), 'utf8');
+  console.log('\n── 單機設定頁：名字收合、開始鍵固定');
+  ok(/id="b-nick-edit"[^>]*aria-expanded="false"[^>]*aria-controls="nick-box"/.test(html), '更改名字鈕有 aria-expanded／aria-controls');
+  ok(/id="nick-box"[^>]*hidden/.test(html), '名字輸入欄預設收合');
+  ok(/\.solo-foot\{[^}]*position:sticky/.test(css), '開始鍵固定在底列');
+  ok(/#opt-ai \.pickcard\[aria-checked="false"\] span\{display:none\}/.test(css), '窄螢幕只展開目前難度說明');
+}
+
 /* ============================================================ 總結 */
 console.log('\n' + '='.repeat(46));
 if (fail) {
