@@ -1124,6 +1124,15 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
 /* 標題列固定在捲動區上緣：選項捲上去時不會跑到右上角的語言與設定鈕底下 */
 #s-solo > .panel > .panel-head{position:sticky;top:0;z-index:6;margin:0 -18px 8px;padding:6px 78px 8px 18px;background:rgb(251,244,243);min-height:60px}
 #s-solo > .panel{padding-top:0;scroll-padding-top:72px}
+/* 線上大廳：標題列固定在捲動區上緣（同單機設定頁），內容不會被右上角語言與設定鈕半蓋住；房號輸入與加入鈕同一列 */
+#s-lobby{scroll-padding-top:72px}
+#s-lobby > .panel{padding-top:0}
+#s-lobby > .panel > .panel-head{position:sticky;top:0;z-index:6;margin:0 -18px 8px;padding:6px 78px 8px 18px;background:rgb(251,244,243);min-height:60px}
+@media (max-width:400px){#s-lobby > .panel > .panel-head{margin:0 -12px 8px;padding-left:12px;padding-right:112px}#s-lobby > .panel > .panel-head h2{font-size:1.15rem;line-height:1.15}}
+#s-lobby > .panel > .panel-head .spacer{display:none}
+.join-row{display:flex;align-items:stretch;gap:8px}
+.join-row .field{flex:1 1 0;min-width:0;width:auto;min-height:48px;padding-left:8px;padding-right:8px;letter-spacing:.3em}
+.lobby-box .join-row .btn3d{flex:0 0 auto;width:auto;margin-top:0;min-height:48px;white-space:nowrap}
 @media (max-width:760px),(max-height:560px){
   #opt-ai{grid-template-columns:1fr;gap:8px}
   #opt-ai .pickcard{min-height:52px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px}

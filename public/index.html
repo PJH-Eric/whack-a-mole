@@ -28,7 +28,7 @@
 <meta name="twitter:image:alt" content="打地鼠大亂鬥 遊戲封面">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"打地鼠大亂鬥","url":"https://pjh-eric.github.io/whack-a-mole/","description":"免費線上打地鼠，辨認壞人搶分，小心打到好人會扣分！單機挑戰不同電腦難度，或邀最多五人共用地洞搶打，支援觀戰與聊天室，免下載，手機平板點一下就能玩。","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"zh-Hant","genre":"反應","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"image":"https://pjh-eric.github.io/whack-a-mole/assets/images/seo.webp","thumbnailUrl":"https://pjh-eric.github.io/whack-a-mole/assets/images/seo.webp","isPartOf":{"@type":"WebSite","url":"https://pjh-eric.github.io/game-lobby/"}}</script>
 <!--SEO:END-->
-<link rel="stylesheet" href="css/style.css?v=20261216solo2">
+<link rel="stylesheet" href="css/style.css?v=20261216lobby1">
 <link rel="stylesheet" href="css/lobby-chat.css?v=20261112">
 <link rel="stylesheet" href="css/latency.css?v=20261002c">
 
@@ -148,17 +148,19 @@
 
       <div class="lobby-grid">
         <div class="lobby-box">
+          <h3 class="lbl" id="lobby-join-label" data-i18n="lobby.joinCode">用房號加入</h3>
+          <div class="join-row">
+            <input class="field code" id="join-code" type="text" maxlength="5" placeholder="ABCDE"
+                   inputmode="text" autocapitalize="characters" autocomplete="off" aria-labelledby="lobby-join-label">
+            <button class="btn3d" data-color="mint" id="b-join"><span class="ico">🚪</span><span data-i18n="lobby.join">加入房間</span></button>
+          </div>
+          <p class="hint" data-i18n="lobby.codeHint">房號不含容易看錯的 0、O、1、I。</p>
+        </div>
+        <div class="lobby-box">
           <h3 class="lbl" data-i18n="lobby.newRoom">開一間新房</h3>
           <input class="field" id="room-name" type="text" maxlength="24" data-i18n-attr="placeholder=lobby.roomNamePh" placeholder="房間名稱（可留空）">
           <label class="check"><input type="checkbox" id="room-private"><span data-i18n="lobby.private">私人房間（只能用邀請連結進來）</span></label>
           <button class="btn3d" data-color="grape" id="b-create"><span class="ico">🏠</span><span data-i18n="lobby.create">建立房間</span></button>
-        </div>
-        <div class="lobby-box">
-          <h3 class="lbl" data-i18n="lobby.joinCode">用房號加入</h3>
-          <input class="field code" id="join-code" type="text" maxlength="5" placeholder="ABCDE"
-                 inputmode="text" autocapitalize="characters" autocomplete="off">
-          <button class="btn3d" data-color="mint" id="b-join"><span class="ico">🚪</span><span data-i18n="lobby.join">加入房間</span></button>
-          <p class="hint" data-i18n="lobby.codeHint">房號不含容易看錯的 0、O、1、I。</p>
         </div>
       </div>
 
@@ -503,7 +505,7 @@
 <script src="js/svgui.js?v=20261216i18n"></script>
 <script src="js/render.js?v=20261216i18n"></script>
 <script src="js/latency.js?v=20261002c" data-skin="whack-a-mole"></script>
-<script src="js/lobby-chat.js?v=20261112"></script>
+<script src="js/lobby-chat.js?v=20261216a"></script>
 <script src="js/online.js?v=20261216i18n"></script>
 <script src="js/localize.js"></script>
 <script src="js/app.js?v=20261216solo2"></script>
