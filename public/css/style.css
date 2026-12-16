@@ -1154,3 +1154,20 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
 /* 大廳聊天鈕改放獨立底列：大廳捲動區讓出底部，浮鈕不再壓到加入／建立鍵；矮螢幕（橫向）改讓出左側 */
 #s-lobby{bottom:calc(var(--lc-bubble,56px) + 24px)}
 @media (max-height:500px){#s-lobby{bottom:0;left:calc(var(--lc-bubble,56px) + 24px)}}
+
+/* 2026-12 手機版面檢視修正 */
+/* 浮字：名字與分數分開，名字過長省略、分數不被切 */
+.flyscore:has(.fs-who){display:inline-flex;align-items:baseline;gap:.25em}
+.flyscore .fs-who{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.78em}
+.flyscore .fs-pt{flex:none}
+/* 手機橫向：浮字縮小一點，只在洞口上方的空白處飄 */
+@media (orientation:landscape) and (max-height:560px){
+  .flyscore{font-size:clamp(.85rem,3.4vmin,1.15rem)}
+}
+/* 窄手機直向：一排塞不下時間、階段、分數與右上語言／設定鍵，
+   階段標籤固定放到第二排完整顯示（每局都同一個高度，盤面不會上下跳），分數與語言鍵之間也留出間距 */
+@media (max-width:400px) and (orientation:portrait){
+  .hud{flex-wrap:wrap;row-gap:4px}
+  .hud-stage{order:9;flex:0 0 auto;max-width:100%}
+  .hud-stage .stage-no{display:inline}
+}

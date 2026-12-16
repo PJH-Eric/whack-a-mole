@@ -254,12 +254,25 @@
     var n = document.createElement('span');
     n.className = cls;
     if (o.color) n.style.setProperty('--who', o.color);
-    n.textContent = text;
+    var r = rec.el.getBoundingClientRect();
+    if (o.who) {
+      /* 有名字的浮字：名字太長就省略，分數永遠完整；整段寬度不超過洞口，避免跨到隔壁洞（手機橫向尤其明顯） */
+      var nm = document.createElement('span');
+      nm.className = 'fs-who';
+      nm.textContent = o.who;
+      var pt = document.createElement('span');
+      pt.className = 'fs-pt';
+      pt.textContent = text.slice(o.who.length + 1);
+      n.appendChild(nm);
+      n.appendChild(pt);
+      n.style.maxWidth = Math.max(64, r.width * 1.1) + 'px';
+    } else {
+      n.textContent = text;
+    }
     n.dataset.hole = String(ev.hole);
     /* 同一個洞連續兩槌時，舊的字先收掉：兩層字疊在一起誰都看不懂 */
     var stale = fx.querySelectorAll('.flyscore[data-hole="' + ev.hole + '"]');
     for (var i = 0; i < stale.length; i++) stale[i].parentNode.removeChild(stale[i]);
-    var r = rec.el.getBoundingClientRect();
     var f = fx.getBoundingClientRect();
     fx.appendChild(n);
     /* 字是以洞口中心置中；靠邊的洞（尤其窄手機最左／最右欄）會被特效層邊緣切掉，所以夾在範圍內 */
