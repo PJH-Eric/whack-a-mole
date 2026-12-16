@@ -803,7 +803,7 @@ group('server URL 解析（GitHub Pages 用得到）');
   console.log('\n── 單機設定頁：名字收合、開始鍵固定');
   ok(/id="b-nick-edit"[^>]*aria-expanded="false"[^>]*aria-controls="nick-box"/.test(html), '更改名字鈕有 aria-expanded／aria-controls');
   ok(/id="nick-box"[^>]*hidden/.test(html), '名字輸入欄預設收合');
-  ok(/\.solo-foot\{[^}]*position:sticky/.test(css), '開始鍵固定在底列');
+  ok(/\.solo-foot\{[^}]*flex:none/.test(css) && /#s-solo > \.panel\{[^}]*overflow-y:auto/.test(css), '開始鍵固定在底列（捲動區之外）');
   ok(/#opt-ai \.pickcard\[aria-checked="false"\] span\{display:none\}/.test(css), '窄螢幕只展開目前難度說明');
 }
 

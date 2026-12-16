@@ -1443,6 +1443,7 @@
         var c = e.target.closest('.pickcard');
         if (!c) return;
         els('.pickcard', this).forEach(function (x) { x.setAttribute('aria-checked', String(x === c)); });
+        if (c.scrollIntoView) c.scrollIntoView({ block: 'nearest', behavior: 'auto' });
         if (id === 'opt-ai') Store.aiLevel(c.dataset.v);
         else if (id === 'opt-aicount') Store.aiCount(c.dataset.v);
         else if (id === 'opt-board') Store.board(c.dataset.v);

@@ -1111,11 +1111,14 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
 .namerow .btn3d{flex:none}
 #nick-box{margin-top:8px}
 .solo-foot{
-  position:sticky;bottom:0;z-index:5;margin:14px -18px -32px;padding:12px 18px 14px;
-  background:linear-gradient(rgba(255,247,233,0),rgba(255,247,233,.96) 16px);
+  flex:none;position:relative;z-index:5;margin:0;padding:10px 18px calc(12px + var(--safe-b));justify-content:center;
+  background:rgb(255,247,233);box-shadow:0 -8px 10px -4px rgba(255,247,233,.9);
 }
+/* 開始鍵列在捲動區外：設定內容在列上方自己捲動，選項不會被列壓住或從底下透出 */
+#s-solo.active{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+#s-solo > .panel{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-padding:60px 0 12px;padding-bottom:16px;width:min(100%,860px)}
 .solo-foot .btn3d.big{width:100%;max-width:460px;min-height:56px;padding-top:10px;padding-bottom:calc(10px + var(--d))}
-@media (max-width:400px){ .solo-foot{margin-left:-12px;margin-right:-12px;margin-bottom:-28px} }
+@media (max-width:400px){ .solo-foot{padding-left:12px;padding-right:12px} }
 @media (max-width:760px),(max-height:560px){
   #opt-ai{grid-template-columns:1fr;gap:8px}
   #opt-ai .pickcard{min-height:52px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px}
@@ -1125,8 +1128,8 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
 @media (orientation:landscape) and (max-height:450px){
   .solo-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
   .solo-cols .lbl:first-child{margin-top:4px}
-  .solo-foot{margin-top:8px}
-  .solo-foot .btn3d.big{max-width:380px}
+  .solo-foot{padding-top:6px;padding-bottom:calc(8px + var(--safe-b))}
+  .solo-foot .btn3d.big{max-width:380px;min-height:48px}
 }
 
 /* 第二輪：盤面上方固定留一條空白，最上排的得分字也放得進去、不蓋在臉上 */
