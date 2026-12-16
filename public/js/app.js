@@ -664,9 +664,19 @@
       ? m.standings.slice(0, 5).map(function (p) {
         return '<span class="lchip' + (p.id === me ? ' me' : '') + '" style="--who:' + colorHex(p.color) + '">'
           + '<b>' + p.rank + '</b><span class="ln">' + esc(playerName(p)) + '</span><i>' + p.score + '</i></span>';
-      }).join('')
+      }).join('') + (m.standings.length > 2 ? '<button type="button" class="lchip lmore" tabindex="-1" aria-expanded="' + (lb.classList.contains('open') ? 'true' : 'false') + '">⋯</button>' : '')
       : '';
     if (lb.dataset.html !== lbHtml) { lb.dataset.html = lbHtml; lb.innerHTML = lbHtml; }
+    if (!lb.dataset.bound) {
+      lb.dataset.bound = '1';
+      /* 窄版排行預設只留第一名與自己，點「⋯」展開全部（完整排行在側欄，螢幕閱讀器看側欄） */
+      lb.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.lmore');
+        if (!b) return;
+        var open = lb.classList.toggle('open');
+        b.setAttribute('aria-expanded', String(open));
+      });
+    }
 
     /* 我的表現：一行就好，分數已經在 HUD 上了 */
     var r = myRow();

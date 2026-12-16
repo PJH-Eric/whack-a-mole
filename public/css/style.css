@@ -324,11 +324,15 @@ body{
      各裝置只會等比縮放盤面，不會改變列欄，所以地洞編號在哪台裝置上都一樣。 */
   --bc:4;--br:3;
   --gc:var(--bc);--gr:var(--br);
-  --ar:calc(var(--gc) / var(--gr) * 1.06);
+  /* 列與列之間多留一道縫（佔盤面高度的 --ry）：得分字與分數牌放得進去，不壓在隔壁洞的臉上；
+     --ar 同步扣掉這段高度，洞的形狀不變 */
+  --ry:.16;
+  --ar:calc(var(--gc) / var(--gr) * 1.06 * (1 - var(--ry)));
   display:grid;
   grid-template-columns:repeat(var(--gc),1fr);
   grid-template-rows:repeat(var(--gr),1fr);
   gap:clamp(4px,1.1vmin,14px);
+  row-gap:calc(100% * var(--ry) / max(1, var(--gr) - 1));
   aspect-ratio:var(--ar);
   width:100%;max-width:100%;max-height:100%;
 }
@@ -369,7 +373,8 @@ body{
 .mole-slot.leaving{animation:wiggle .18s infinite}
 @keyframes wiggle{0%,100%{margin-left:0}50%{margin-left:3%}}
 .mole-badge{
-  position:absolute;top:3%;right:3%;z-index:5;pointer-events:none;
+  /* 分數牌放在洞口前緣的土丘上，不蓋住地鼠的臉 */
+  position:absolute;bottom:2%;right:3%;z-index:5;pointer-events:none;
   font-size:clamp(.6rem,1.7vmin,.95rem);font-weight:900;
   border:2.5px solid var(--ink);border-radius:999px;padding:1px 7px;
   background:var(--mint);line-height:1.3;white-space:nowrap;
@@ -377,7 +382,7 @@ body{
 }
 .mole-badge.on{opacity:1}
 /* 好人的標記用紅色底＋「−」，壞人用綠色底＋「+」：不只靠顏色分辨 */
-.mole-badge.side-good{background:var(--rose);color:#8A1F2C}
+.mole-badge.side-good{background:var(--rose);color:#8A1F2C;border-radius:5px 5px 50% 50% / 5px 5px 78% 78%;padding:1px 9px 4px}
 .mole-badge.side-bad{background:var(--mint);color:#1F5A44}
 .board.big-mark .mole-badge{font-size:clamp(.75rem,2.4vmin,1.2rem);padding:2px 10px;border-width:3px}
 .hole-flash{position:absolute;inset:0;border-radius:16px;z-index:4;pointer-events:none;opacity:0;transition:opacity .12s}
@@ -391,6 +396,7 @@ body{
 /* 窄版的即時排行浮條：盤面等比縮放後周圍一定有留白，把排行貼在那裡。
    寬版有固定側欄就不需要，所以預設不顯示（見下面的 RWD 區塊）。 */
 .livebar{display:none}
+.lmore{display:none;cursor:pointer;font:inherit;font-weight:900;padding:0 12px;min-height:30px;pointer-events:auto}
 .lchip{
   display:inline-flex;align-items:center;gap:5px;min-width:0;
   border:2.5px solid var(--ink);border-radius:999px;background:rgba(255,253,248,.94);
@@ -410,7 +416,8 @@ body{
 }
 .flyscore.bad{color:var(--danger)}
 .flyscore.miss{color:var(--ink-soft);font-size:clamp(.8rem,2vmin,1.05rem)}
-@keyframes fly{0%{opacity:0;transform:translate(-50%,-20%)}20%{opacity:1;transform:translate(-50%,-60%)}100%{opacity:0;transform:translate(-50%,-160%)}}
+/* 字的下緣貼著洞口上緣往上飄：整段都在洞口上方的空白，不會蓋到自己或隔壁的臉 */
+@keyframes fly{0%{opacity:0;transform:translate(-50%,-100%)}20%{opacity:1;transform:translate(-50%,-115%)}100%{opacity:0;transform:translate(-50%,-165%)}}
 .shout{
   position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
   font-size:clamp(1.6rem,7vmin,3.4rem);font-weight:900;color:var(--ink);
@@ -536,14 +543,20 @@ body{
     display:flex;position:absolute;z-index:7;pointer-events:none;
     left:8px;right:8px;top:6px;justify-content:center;flex-wrap:wrap;gap:5px;
   }
+  .lmore{display:inline-flex;align-items:center}
+  .livebar:not(.open) .lchip:not(.me):not(.lmore):not(:first-child){display:none}
+  .livebar.open{background:rgba(255,253,248,.0);z-index:9}
 }
 
 /* 手機橫向：高度很矮，HUD 壓扁；盤面列欄不變，只會縮小 */
 @media (orientation:landscape) and (max-height:520px){
+  .board{--ry:.08}
   /* 橫向的留白在盤面左右，排行改成靠左一欄，不會壓到地洞 */
   .livebar{left:6px;right:auto;top:6px;bottom:6px;width:min(26%,138px);
     flex-direction:column;justify-content:flex-start;align-items:stretch}
   .lchip .ln{max-width:100%}
+  .lmore{display:none}
+  .livebar:not(.open) .lchip:not(.me):not(.lmore):not(:first-child){display:inline-flex}
   .hud{padding-top:calc(4px + var(--safe-t));gap:7px}
   .hud-time b,.hud-score b{font-size:1.15rem}
   .hud-time,.hud-score{padding:2px 9px;min-width:64px}
@@ -1115,3 +1128,6 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
   .solo-foot{margin-top:8px}
   .solo-foot .btn3d.big{max-width:380px}
 }
+
+/* 第二輪：盤面上方固定留一條空白，最上排的得分字也放得進去、不蓋在臉上 */
+.board-wrap{padding-top:clamp(26px,4.4vmin,44px)}

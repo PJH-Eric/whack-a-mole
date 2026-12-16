@@ -807,6 +807,18 @@ group('server URL 解析（GitHub Pages 用得到）');
   ok(/#opt-ai \.pickcard\[aria-checked="false"\] span\{display:none\}/.test(css), '窄螢幕只展開目前難度說明');
 }
 
+/* ============================================================ 局內畫面（第二輪） */
+{
+  const fs = require('fs');
+  const css = fs.readFileSync(path.join(__dirname, '../public/css/style.css'), 'utf8');
+  const rjs = fs.readFileSync(path.join(__dirname, '../public/js/render.js'), 'utf8');
+  console.log('\n── 局內畫面：列距、分數牌、得分字');
+  ok(/--ry:\.16;/.test(css) && /row-gap:calc\(100% \* var\(--ry\)/.test(css), '三排之間加大垂直間距且不改洞的列欄');
+  ok(/\.mole-badge\{[^}]*bottom:2%/.test(css), '分數牌放在洞口前緣，不蓋住臉');
+  ok(/\.mole-badge\.side-good\{[^}]*border-radius:5px 5px 50% 50%/.test(css), '友方分數牌是盾牌形狀');
+  ok(/translate\(-50%,-100%\)/.test(css) && /r\.top - f\.top - 2/.test(rjs), '得分字從洞口上緣往上飄');
+}
+
 /* ============================================================ 總結 */
 console.log('\n' + '='.repeat(46));
 if (fail) {

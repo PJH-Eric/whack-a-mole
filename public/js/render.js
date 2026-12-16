@@ -265,10 +265,12 @@
     /* 字是以洞口中心置中；靠邊的洞（尤其窄手機最左／最右欄）會被特效層邊緣切掉，所以夾在範圍內 */
     var half = n.offsetWidth / 2 + 4;
     var cx = r.left - f.left + r.width / 2;
+    /* 往洞的外側偏一點：相鄰兩洞的得分字往兩邊散開，不疊在中間那條縫上 */
+    cx += (cx < f.width / 2 ? -1 : 1) * r.width * 0.2;
     cx = Math.max(half, Math.min(f.width - half, cx));
     n.style.left = cx + 'px';
     /* 字放在洞口上緣（往上飄），不蓋在地鼠臉上：同一洞連續擊中時，下一隻角色才看得清楚 */
-    n.style.top = Math.max(n.offsetHeight, r.top - f.top - 10) + 'px';
+    n.style.top = Math.max(n.offsetHeight, r.top - f.top - 2) + 'px';
     setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 950);
   }
 
