@@ -1119,6 +1119,11 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
 #s-solo > .panel{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-padding:60px 0 12px;padding-bottom:16px;width:min(100%,860px)}
 .solo-foot .btn3d.big{width:100%;max-width:460px;min-height:56px;padding-top:10px;padding-bottom:calc(10px + var(--d))}
 @media (max-width:400px){ .solo-foot{padding-left:12px;padding-right:12px} }
+.startlbl{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.startlbl small{font-size:.72rem;font-weight:800;letter-spacing:0}
+/* 標題列固定在捲動區上緣：選項捲上去時不會跑到右上角的語言與設定鈕底下 */
+#s-solo > .panel > .panel-head{position:sticky;top:0;z-index:6;margin:0 -18px 8px;padding:6px 78px 8px 18px;background:rgb(251,244,243);min-height:60px}
+#s-solo > .panel{padding-top:0;scroll-padding-top:72px}
 @media (max-width:760px),(max-height:560px){
   #opt-ai{grid-template-columns:1fr;gap:8px}
   #opt-ai .pickcard{min-height:52px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px}

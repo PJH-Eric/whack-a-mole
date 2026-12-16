@@ -1328,6 +1328,13 @@
     }, { once: true });
   });
 
+  function paintSoloSummary() {
+    var lv = document.querySelector('#opt-ai [aria-checked="true"] b'), n = document.querySelector('#opt-aicount [aria-checked="true"]');
+    if (!lv || !n) return;
+    var text = w.I18N.t('solo.summary', { level: lv.textContent.replace(/^[^\p{L}]+/u, '').trim(), n: n.dataset.v });
+    if ($('solo-sum').textContent !== text) $('solo-sum').textContent = text;
+  }
+
   function bindUi() {
     /* 首頁 */
     $('b-solo').addEventListener('click', function () {
@@ -1351,6 +1358,10 @@
       setNickEdit(this.getAttribute('aria-expanded') !== 'true');
       Sound.play('tick');
     });
+    /* 開始鍵底下寫出目前的難度與對手數，不用捲動也能確認 */
+    var soloPanel = $('s-solo').querySelector('.panel');
+    new MutationObserver(paintSoloSummary).observe(soloPanel, { subtree: true, attributes: true, attributeFilter: ['aria-checked'], childList: true });
+    paintSoloSummary();
     $('b-solo-start').addEventListener('click', function () {
       S.name = ($('solo-nick').value || '').trim() || (globalThis.I18N ? globalThis.I18N.t("text.023") : "我");
       Store.nick(S.name);
