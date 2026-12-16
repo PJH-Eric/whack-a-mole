@@ -31,3 +31,9 @@ hub.drop('second');
 assert.equal(last('first', 'online').online, 1, '斷線後人數降回 1');
 hub.drop('first');
 console.log('Lobby chat starts empty, updates online counts, and delivers live messages');
+
+// 前端預設：桌機／平板也預設收合，只有玩家明確展開過（'1'）才記住展開
+{
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/js/lobby-chat.js'), 'utf8');
+  assert.match(src, /openWide: store\(K\('open'\)\) === '1'/, '寬螢幕預設應收合');
+}

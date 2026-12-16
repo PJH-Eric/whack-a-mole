@@ -119,7 +119,7 @@
 
     const state = {
       enabled: store(K('enabled')) !== '0',
-      openWide: store(K('open')) !== '0',        // 桌機／平板：預設展開、記住上次
+      openWide: store(K('open')) === '1',        // 桌機／平板：預設收合、記住玩家上次的選擇
       openNarrow: false,                         // 手機：每次都從氣泡開始
       shown: false,          // 遊戲目前在大廳畫面
       joined: false,
